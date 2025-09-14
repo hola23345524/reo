@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contáctanos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet" />
+  <link rel="shortcut icon" href="../img/LogoICC.png" type="image/x-icon">
+</head>
+<body>
+  <style>
+    body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: #111;
+  color: #fff;
+}
+.logo:hover {
+    transform: scale(1.05);
+}
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+nav .menu a {
+    margin-left: 30px;
+    text-decoration:none;
+    color: #f3e5f5;
+    font-weight: bold;
+    font-size: 25px;
+    transition: 0.3s;
+    background-color: transparent;
+    text-align: center;
+}
+
+.menu {
+    margin-right: 30px;
+}
+
+.menu a:hover {
+    color: #3aa927;
+    text-shadow: 15px 10px 10px rgba(50, 165, 4, 1);
+}
+.menu-toggle {
+    display: none;
+    font-size: 2rem;
+    color: #fff;
+    cursor: pointer;
+}
+header {
+  text-align: center;
+  padding: 2rem;
+}
+header {
+  padding: 2rem 0;
+}
+header img {
+      max-width: 150px;
+      margin-bottom: 2rem;
+    }
+    header h1 {
+      font-size: 2rem;
+      color: var(--verde);
+      margin-bottom: 2rem;
+    }
+.logo {
+  width: 150px;
+  height: auto;
+  cursor: auto;
+  padding-bottom: 0%;
+}
+
+.colores {
+  position: relative;
+  height: auto;
+}
+
+.colores .verde1 {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 65%;
+  height: 5px;
+  background-color: #003e2f;
+}
+
+.colores .verde2 {
+  position: absolute;
+  right: 10%;
+  top: 0;
+  width: 25%;
+  height: 5px;
+  background-color: #3aa927;
+}
+
+.colores .blanco {
+  position: absolute;
+  left: 90%;
+  top: 0;
+  width: 10%;
+  height: 5px;
+  background-color: #ffffff;
+}
+
+
+
+.contacto {
+  padding: 2rem;
+  max-width: 800px;
+  margin: auto;
+}
+
+.contacto h2 {
+  text-align: center;
+  color: #4CAF50;
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.intro-contacto {
+  text-align: center;
+  font-size: 1.1rem;
+  color: #ccc;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+input, textarea {
+  padding: 0.8rem;
+  border: none;
+  border-radius: 5px;
+  font-family: 'Poppins', sans-serif;
+}
+
+button {
+  padding: 0.8rem;
+  background-color: #3aa927;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.mapa {
+  margin-top: 2rem;
+  border: 2px solid #3aa927;
+  box-shadow: 0px 0px 40px rgba(58, 169, 39, 0.6);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.social-icons {
+  margin-bottom: 15px;
+}
+
+.icon {
+  margin: 0 15px;
+  color: #f1f1f1;
+  font-size: 24px;
+  text-decoration: none;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.icon:hover {
+  transform: scale(1.2);
+}
+
+.facebook:hover { color: #46983b; }
+.instagram:hover { color: #e1306c; }
+.website:hover { color: #00aced; }
+
+copyright {
+  font-size: 0.9em;
+  color: #aaa;
+}
+
+/* FOOTER */
+.footer {
+    background: #111;
+    color: #eee;
+    padding: 3rem 1.5rem;
+    margin-top: 40px;
+}
+
+.footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: auto;
+    gap: 2rem;
+}
+
+.footer-logo p {
+    font-size: 20px;
+    font-weight: bold;
+    color: #3aa927;
+    margin-top: 10px;
+}
+
+.footer-links h3,
+.footer-contacto h3 {
+    margin-bottom: 10px;
+    color: #3aa927;
+    font-size: 1.2rem;
+}
+
+.footer-links ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links ul li {
+    margin: 8px 0;
+}
+
+.footer-links ul li a {
+    text-decoration: none;
+    color: #ccc;
+    transition: 0.3s;
+}
+
+.footer-links ul li a:hover {
+    color: #3aa927;
+    padding-left: 6px;
+}
+
+.footer-contacto p {
+    font-size: 0.95rem;
+    margin: 6px 0;
+}
+
+.social-icons {
+    margin-top: 12px;
+}
+
+.icon {
+    margin: 0 10px;
+    color: #f1f1f1;
+    font-size: 22px;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.icon:hover {
+    transform: scale(1.2);
+}
+
+.facebook:hover { color: #3b5998; }
+.instagram:hover { color: #e1306c; }
+.website:hover { color: #00aced; }
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 15px;
+    border-top: 1px solid #333;
+    font-size: 0.85rem;
+    color: #888;
+    margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .footer-logo,
+    .footer-links,
+    .footer-contacto {
+        margin: 10px 0;
+    }
+}
+
+.icons a{
+    display:flexbox;
+    justify-content: center;
+    align-items: center;
+}
+
+/* .footer-redes {
+  background-color: #111;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+.footer-redes .redes {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 1rem;
+}
+
+.icon-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  background-color: #111;
+  border: 2px solid #4CAF50;
+  border-radius: 50%;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.icon-circle:hover {
+  transform: scale(1.15);
+  box-shadow: 0 0 10px #4CAF50;
+  background-color: #4CAF50;
+}
+
+.icon-circle:hover svg {
+  fill: #fff;
+}
+
+.icon-circle svg {
+  transition: fill 0.3s ease;
+}
+
+.footer-redes p {
+  color: #ccc;
+  font-size: 0.95rem;
+} */
+
+@media (max-width: 600px) {
+  .contacto {
+    padding: 1rem;
+  }
+
+  button {
+    font-size: 1rem;
+  }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+
+.contenido {
+  flex: 1;
+}
+
+
+
+
+  
+}
+
+  </style>
+    <header>
+      <nav class="navbar">
+            <div class="logo-container">
+                <img src="../img/LogoICC.png" alt="Logo del Instituto" class="logo">
+            </div>
+            <div class="menu-toggle" id="menu-toggle">
+                ☰
+            </div>
+            <div class="menu" id="menu">
+                <a href="../index.html" >INICIO</a>
+                <a href="../index.html#carrera-or" >CARRERAS</a>
+                <a href="../carrera/Nosotros.html" target="_blank">NOSOTROS</a>
+                <a href="../carrera/Contactanos.html">CONTACTO</a>
+            </div>
+        </nav>
+  </header>
+  
+    <div class="colores">
+        <div class="verde1"></div>
+        <div class="verde2"></div>
+        <div class="blanco"></div>
+    </div>
+
+  <section class="contacto">
+  <h2>Contáctanos</h2>
+  <p class="intro-contacto">
+    ¿Tiene alguna consulta o algún comentario para nosotros?<br />
+    Rellene el siguiente formulario para ponerse en contacto con nuestra institución.
+  </p>
+
+  <form id="formulario-contacto" action="https://formsubmit.co/jorgedanielsecrucal@gmail.com" method="POST">
+    <label for="nombre">Nombre:</label>
+    <input type="text" id="nombre" name="nombre" required placeholder="Ingrese su nombre"/>
+
+    <label for="email">Correo electrónico:</label>
+    <input type="email" id="email" name="email" required placeholder="Ingrese su correo electrónico"/>
+
+    <label for="mensaje">Mensaje:</label>
+    <textarea id="mensaje" name="mensaje" rows="5" required placeholder="Escriba un mensaje o comentario"></textarea>
+
+    <button type="submit">Enviar</button>
+
+    <input type="hidden" name="_captcha" value="false">
+
+    
+  </form>
+
+  <div class="mapa">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1929.9165533395603!2d-90.81731958901267!3d14.665410858264789!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85896cb12350030f%3A0x2cabf0532af821d5!2sLiceo%20Integral%20Cient%C3%ADfico%20en%20Computaci%C3%B3n!5e0!3m2!1ses!2sgt!4v1757814433568!5m2!1ses!2sgt"
+      width="100%" height="550" style="border:0;" allowfullscreen="" loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+</section>
+
+    <div class="colores">
+        <div class="verde1"></div>
+        <div class="verde2"></div>
+        <div class="blanco"></div>
+    </div>
+
+<footer class="footer">
+    <div class="footer-container">
+
+        <div class="footer-logo">
+            <img src="./img/LogoICC.png" alt="Logo Liceo" width="150">
+            <p>Liceo ICC</p>
+        </div>
+
+        <div class="footer-links">
+            <h3>Enlaces rápidos</h3>
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="../index.html#carrera-or">Carrera</a></li>
+                <li><a href="../carrera/Nosotros.html">Nosotros</a></li>
+                <li><a href="../carrera/Contactanos.html">Contacto</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-contacto">
+            <h3>Contacto</h3>
+            <p>🌐 Dirección: 4 Avenida 5-80, Chimaltenango</p>
+            <p>☎ Tel: +502 7839 4756</p>
+            <p>✉ Correo: infoliceoicc@gmail.com</p>
+
+            <br>
+            <div class="icons"><a href="https://www.facebook.com/share/1DHp2bt4QQ/" target="_blank" class="icon facebook">
+      <i class="fab fa-facebook-f"></i>
+    </a>
+     <a href="https://www.instagram.com/liceoicc?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" class="icon instagram">
+      <i class="fab fa-instagram"></i>
+    </a></div>
+    
+
+        </div>
+
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2025 Liceo ICC | Todos los derechos reservados</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('formulario-contacto').addEventListener('submit', function(e) {
+  e.preventDefault();
+  alert('Gracias por contactarnos. Te responderemos pronto.');
+   });
+  </script>
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</body>
+</html>

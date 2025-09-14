@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sobre Nosotros</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="shortcut icon" href="../img/LogoICC.png" type="image/x-icon">
+</head>
+<body>
+  <style>
+    /* =========================
+       Slider FULLSCREEN (scoped - no conflicto)
+       ========================= */
+    .fs-carousel {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background: #000;
+    }
+    .fs-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .fs-slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      z-index: 2;
+    }
+
+    /* Fondo desenfocado (cover) */
+    .fs-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.06);
+      filter: blur(10px) brightness(.45);
+      z-index: 0;
+    }
+
+    /* Contenido centrado encima del fondo */
+    .fs-content {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      box-sizing: border-box;
+    }
+
+    .fs-content img {
+      max-width: 94%;
+      max-height: 86vh; /* esto se ajusta dinámicamente con JS para restar la altura del header */
+      object-fit: contain; /* muestra la imagen completa sin recortar */
+      border-radius: 6px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.45);
+      background: transparent;
+      display: block;
+    }
+
+    /* Controles */
+    .fs-control {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(0,0,0,0.35);
+      border: 2px solid rgba(255,255,255,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 5;
+      transition: transform .18s ease, background .18s;
+    }
+    .fs-control:hover { transform: translateY(-50%) scale(1.06); background: rgba(0,0,0,0.55); }
+    .fs-prev { left: 14px; }
+    .fs-next { right: 14px; }
+    .fs-control svg { width: 20px; height: 20px; fill: #fff; opacity: .95; }
+
+    /* Indicadores (puntos) */
+    .fs-indicators {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 18px;
+      display: flex;
+      gap: 8px;
+      z-index: 6;
+    }
+    .fs-indicators button {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.35);
+      border: none;
+      cursor: pointer;
+      transition: transform .15s, background .2s;
+    }
+    .fs-indicators button.active { background: #4CAF50; transform: scale(1.28); }
+
+    /* Mobile tweaks */
+    @media (max-width: 768px) {
+      .fs-control { width: 42px; height: 42px; }
+      .fs-content img { max-height: 70vh; }
+    }
+
+    /* =========================
+       Resto de tus estilos (mantengo los tuyos)
+       ========================= */
+    :root {
+      --verde: #4CAF50;
+      --fondo: #111;
+      --gris: #222;
+      --texto: #fff;
+      --cyan: #00BCD4;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--fondo);
+      color: var(--texto);
+      text-align: center;
+      line-height: 1.6;
+    }
+    header {
+      background-color: #000000cc;
+      padding: 20px 20px;
+      top: 0;
+    }
+    .logo {
+      width: 150px;
+      margin-left: 20px;
+      cursor: auto;
+    }
+    .logo:hover {
+      transform: scale(1.05);
+    }
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    nav .menu a {
+      margin-left: 30px;
+      text-decoration:none;
+      color: #f3e5f5;
+      font-weight: bold;
+      font-size: 25px;
+      transition: 0.3s;
+      background-color: transparent;
+      text-align: center;
+    }
+    .menu {
+      margin-right: 30px;
+    }
+    .menu a:hover {
+      color: #3aa927;
+      text-shadow: 15px 10px 10px rgba(50, 165, 4, 1);
+    }
+    .menu-toggle {
+      display: none;
+      font-size: 2rem;
+      color: #fff;
+      cursor: pointer;
+    }
+    header {
+      padding: 2rem 1rem 1rem;
+    }
+    header img {
+      max-width: 150px;
+      margin-bottom: 2rem;
+    }
+    header h1 {
+      font-size: 2rem;
+      color: var(--verde);
+      margin-bottom: 2rem;
+    }
+    .imagen-colegio img {
+      width: 90%;
+      max-width: 900px;
+      border: 4px solid var(--verde);
+      border-radius: 10px;
+      margin: 1rem auto 2rem;
+      display: block;
+    }
+
+    .sobre-nosotros {
+      padding: 2rem 1rem;
+    }
+    .sobre-nosotros h2 {
+      color: var(--verde);
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+    .sobre-nosotros p {
+      max-width: 900px;
+      margin: 0 auto 2rem;
+    }
+
+    .cartas {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+      padding: 0 1rem 2rem;
+    }
+    .card {
+      background: var(--gris);
+      border: 2px solid var(--verde);
+      border-radius: 12px;
+      padding: 1.5rem;
+      max-width: 350px;
+      flex: 1;
+      opacity: 0;
+      transform: translateY(40px);
+      animation: fadeInUp 1s ease forwards;
+      box-shadow: 0 0 10px rgba(76, 175, 80, 0.3);
+      transition: transform 0.3s ease;
+    }
+    .card:nth-child(1) { animation-delay: 0.2s; }
+    .card:nth-child(2) { animation-delay: 0.4s; }
+    .card:nth-child(3) { animation-delay: 0.6s; }
+
+    .card h3 {
+      color: var(--verde);
+      margin-bottom: 1rem;
+    }
+    .card p {
+      color: var(--texto);
+      font-size: 0.95rem;
+    }
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    .servicios {
+      padding: 3rem 1rem;
+    }
+    .servicios h2 {
+      color: var(--verde);
+      font-size: 2rem;
+      margin-bottom: 2rem;
+    }
+    .servicios-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+    }
+    .servicio {
+      background: var(--gris);
+      border: 2px solid var(--verde);
+      border-radius: 12px;
+      max-width: 400px;
+      flex: 1;
+      padding: 1rem;
+      opacity: 0;
+      transform: translateY(40px);
+      animation: fadeInUp 1s ease forwards;
+    }
+    .servicio:nth-child(1) { animation-delay: 0.8s; }
+    .servicio:nth-child(2) { animation-delay: 1s; }
+
+    .servicio img {
+      width: 100%;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+    .servicio h3 {
+      color: var(--verde);
+    }
+    .servicio:hover {
+      transform: scale(1.05);
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .footer-redes {
+      background-color: #111;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+
+    .footer-redes .redes {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 1rem;
+    }
+
+    .icon-circle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 45px;
+      height: 45px;
+      background-color: #111;
+      border: 2px solid #4CAF50;
+      border-radius: 50%;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+    }
+    .icon-circle:hover {
+      transform: scale(1.15);
+      box-shadow: 0 0 10px #4CAF50;
+      background-color: #4CAF50;
+    }
+    .icon-circle:hover svg {
+      fill: #fff;
+    }
+    .icon-circle svg {
+      transition: fill 0.3s ease;
+    }
+
+    .footer-redes p {
+      color: #ccc;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 600px) {
+      .contacto {
+        padding: 1rem;
+      }
+      button {
+        font-size: 1rem;
+      }
+      html, body {
+        height: 100%;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      .contenido {
+        flex: 1;
+      }
+      .footer-redes {
+        background-color: #111;
+        padding: 2rem 1rem;
+        text-align: center;
+      }
+    }
+
+    .social-icons {
+  margin-bottom: 15px;
+}
+
+.icon {
+  margin: 0 15px;
+  color: #f1f1f1;
+  font-size: 24px;
+  text-decoration: none;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.icon:hover {
+  transform: scale(1.2);
+}
+
+.facebook:hover { color: #46983b; }
+.instagram:hover { color: #e1306c; }
+.website:hover { color: #00aced; }
+
+copyright {
+  font-size: 0.9em;
+  color: #aaa;
+}
+
+/* FOOTER */
+.footer {
+    background: #111;
+    color: #eee;
+    padding: 3rem 1.5rem;
+    margin-top: 40px;
+}
+
+.footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: auto;
+    gap: 2rem;
+}
+
+.footer-logo p {
+    font-size: 20px;
+    font-weight: bold;
+    color: #3aa927;
+    margin-top: 10px;
+}
+
+.footer-links h3,
+.footer-contacto h3 {
+    margin-bottom: 10px;
+    color: #3aa927;
+    font-size: 1.2rem;
+}
+
+.footer-links ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links ul li {
+    margin: 8px 0;
+}
+
+.footer-links ul li a {
+    text-decoration: none;
+    color: #ccc;
+    transition: 0.3s;
+}
+
+.footer-links ul li a:hover {
+    color: #3aa927;
+    padding-left: 6px;
+}
+
+.footer-contacto p {
+    font-size: 0.95rem;
+    margin: 6px 0;
+}
+
+.social-icons {
+    margin-top: 12px;
+}
+
+.icon {
+    margin: 0 10px;
+    color: #f1f1f1;
+    font-size: 22px;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.icon:hover {
+    transform: scale(1.2);
+}
+
+.facebook:hover { color: #3b5998; }
+.instagram:hover { color: #e1306c; }
+.website:hover { color: #00aced; }
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 15px;
+    border-top: 1px solid #333;
+    font-size: 0.85rem;
+    color: #888;
+    margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .footer-logo,
+    .footer-links,
+    .footer-contacto {
+        margin: 10px 0;
+    }
+}
+
+.icons a{
+    display:flexbox;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.colores {
+  position: relative;
+  height: auto;
+}
+
+.colores .verde1 {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 65%;
+  height: 5px;
+  background-color: #003e2f;
+}
+
+.colores .verde2 {
+  position: absolute;
+  right: 10%;
+  top: 0;
+  width: 25%;
+  height: 5px;
+  background-color: #3aa927;
+}
+
+.colores .blanco {
+  position: absolute;
+  left: 90%;
+  top: 0;
+  width: 10%;
+  height: 5px;
+  background-color: #ffffff;
+}
+
+
+
+
+
+
+
+
+
+  </style>
+
+  <header>
+    <nav class="navbar"><a href="#">
+      <div class="logo-container">
+        <img src="../img/LogoICC.png" alt="Logo del Instituto" class="logo">
+      </div>
+    </a>
+      <div class="menu-toggle" id="menu-toggle">☰</div>
+      <div class="menu" id="menu">
+        <a href="../index.html" >INICIO</a>
+        <a href="../index.html#carrera-or" >CARRERAS</a>
+        <a href="../carrera/Nosotros.html">NOSOTROS</a>
+        <a href="../carrera/Contactanos.html" target="_blank">CONTACTO</a>
+      </div>
+    </nav>
+        <div class="colores" style="margin: 20px auto; margin-bottom: 40px">
+        <div class="verde1"></div>
+        <div class="verde2"></div>
+        <div class="blanco"></div>
+    </div>
+    <h1>"Solo tendrás éxito si crees que puedes tenerlo"</h1>
+  </header>
+
+  
+  <section id="fs-carousel" class="fs-carousel" aria-label="Slider principal">
+  
+    <div class="fs-slide active" data-index="0">
+      <div class="fs-bg" style="background-image: url('img/slide1.jpg');"></div>
+      <div class="fs-content">
+        <img src="../img/nosotros.jpg" alt="Slide 1">
+      </div>
+    </div>
+
+    
+    <div class="fs-slide" data-index="1">
+      <div class="fs-bg" style="background-image: url('img/slide2.jpg');"></div>
+      <div class="fs-content">
+        <img src="../img/basico2.jpg" alt="Slide 2">
+      </div>
+    </div>
+
+   
+    <div class="fs-slide" data-index="2">
+      <div class="fs-bg" style="background-image: url('img/slide3.jpg');"></div>
+      <div class="fs-content">
+        <img src="../img/basico3.jpg" alt="Slide 3">
+      </div>
+    </div>
+
+    
+    <div class="fs-slide" data-index="3">
+      <div class="fs-bg" style="background-image: url('img/slide4.jpg');"></div>
+      <div class="fs-content">
+        <img src="../img/informatica.jpg" alt="Slide 4">
+      </div>
+    </div>
+
+   
+    <div class="fs-slide" data-index="4">
+      <div class="fs-bg" style="background-image: url('img/slide5.jpg');"></div>
+      <div class="fs-content">
+        <img src="../img/ciencias biologicas.jpg" alt="Slide 5">
+      </div>
+    </div>
+
+    
+    <div class="fs-slide" data-index="5">
+      <div class="fs-bg" style="background-image: url('img/slide6.jpg');"></div>
+      <div class="fs-content">
+        <img src="../img/administracion.jpg" alt="Slide 6">
+      </div>
+    </div>
+
+   
+    <div class="fs-slide" data-index="6">
+      <div class="fs-bg" style="background-image: url('img/slide7.jpg');"></div>
+      <div class="fs-content">
+        <img src="../img/magisterio.jpg" alt="Slide 7">
+      </div>
+    </div>
+
+    
+    <div class="fs-slide" data-index="7">
+      <div class="fs-bg" style="background-image: url('img/slide8.jpg');"></div>
+      <div class="fs-content">
+        <img src="../img/perito contador.jpg" alt="Slide 8">
+      </div>
+    </div>
+
+    
+    <div class="fs-slide" data-index="8">
+      <div class="fs-bg" style="background-image: url('img/slide9.jpg');"></div>
+      <div class="fs-content">
+        <img src="../img/diseño.jpg" alt="Slide 9">
+      </div>
+    </div>
+
+    
+    <div class="fs-slide" data-index="9">
+      <div class="fs-bg" style="background-image: url('img/slide10.jpg');"></div>
+      <div class="fs-content">
+        <img src="../img/turismo.jpg" alt="Slide 10">
+      </div>
+    </div>
+
+   
+    <div class="fs-slide" data-index="10">
+      <div class="fs-bg" style="background-image: url('img/slide11.jpg');"></div>
+      <div class="fs-content">
+        <img src="../img/arquitectura.jpg" alt="Slide 11">
+      </div>
+    </div>
+
+   
+    <button class="fs-control fs-prev" aria-label="Anterior" title="Anterior">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+    </button>
+    <button class="fs-control fs-next" aria-label="Siguiente" title="Siguiente">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg>
+    </button>
+
+   
+    <div class="fs-indicators" role="tablist" aria-label="Indicadores">
+      <button aria-label="slide 1" class="active"></button>
+      <button aria-label="slide 2"></button>
+      <button aria-label="slide 3"></button>
+      <button aria-label="slide 4"></button>
+      <button aria-label="slide 5"></button>
+      <button aria-label="slide 6"></button>
+      <button aria-label="slide 7"></button>
+      <button aria-label="slide 8"></button>
+      <button aria-label="slide 9"></button>
+      <button aria-label="slide 10"></button>
+      <button aria-label="slide 11"></button>
+    </div>
+  </section>
+  
+
+  <section class="sobre-nosotros">
+    <h2>Sobre Nosotros</h2>
+    <p>
+      En el Liceo ICC, nos dedicamos a formar líderes con valores sólidos, conocimientos científicos y expresión artística. 
+      Nuestro enfoque educativo combina tecnología, ética y creatividad para preparar a nuestros estudiantes para los desafíos del futuro.
+    </p>
+  </section>
+
+  <section class="cartas">
+    <div class="card">
+      <h3>¿Quiénes somos?</h3>
+      <p>Somos una institución educativa de carácter privado dentro del departamento de Chimaltenango, a través de la educación promovemos el desarrollo de la persona, la familia y la comunidad, cubriendo el nivel medio de educación en los ciclos básicos y diversificado.</p>
+    </div>
+    <div class="card">
+      <h3>Visión</h3>
+      <p>Ser una institución educativa que ofrece educación para el desarrollo humano integral de su población, con líderes en el desarrollo de software al contar con tecnología de punta en el área de la informática.</p>
+    </div>
+    <div class="card">
+      <h3>Misión</h3>
+      <p>Somos una institución educativa responsable en la formación de ciudadanos comprometidos con su comunidad, para desarrollarla en lo económico y en lo social, al promover todo tipo de apoyo pedagógico y tecnológico en el ámbito de la informática.</p>
+    </div>
+  </section>
+
+  <section class="servicios">
+    <h2>Nuestros Servicios</h2>
+    <div class="servicios-grid">
+      <div class="servicio">
+        <img src="../img/Basico.jpg" alt="Básicos" />
+        <h3>Básico</h3>
+      </div>
+      <div class="servicio">
+        <img src="../img/Diversificado.jpg" alt="Diversificado" />
+        <h3>Diversificado</h3>
+      </div>
+    </div>
+  </section>
+
+    <div class="colores">
+        <div class="verde1"></div>
+        <div class="verde2"></div>
+        <div class="blanco"></div>
+    </div>
+
+<footer class="footer">
+    <div class="footer-container">
+
+        <div class="footer-logo">
+            <img src="./img/LogoICC.png" alt="Logo Liceo" width="150">
+            <p>Liceo ICC</p>
+        </div>
+
+        <div class="footer-links">
+            <h3>Enlaces rápidos</h3>
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="../index.html#carrera-or">Carrera</a></li>
+                <li><a href="../carrera/Nosotros.html">Nosotros</a></li>
+                <li><a href="../carrera/Contactanos.html">Contacto</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-contacto">
+            <h3>Contacto</h3>
+            <p>🌐 Dirección: 4 Avenida 5-80, Chimaltenango</p>
+            <p>☎ Tel: +502 7839 4756</p>
+            <p>✉ Correo: infoliceoicc@gmail.com</p>
+
+            <br>
+            <div class="icons"><a href="https://www.facebook.com/share/1DHp2bt4QQ/" target="_blank" class="icon facebook">
+      <i class="fab fa-facebook-f"></i>
+    </a>
+     <a href="https://www.instagram.com/liceoicc?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" class="icon instagram">
+      <i class="fab fa-instagram"></i>
+    </a></div>
+    
+
+        </div>
+
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2025 Liceo ICC | Todos los derechos reservados</p>
+    </div>
+</footer>
+
+ 
+  <script>
+    (function(){
+      const carousel = document.getElementById('fs-carousel');
+      const slides = Array.from(carousel.querySelectorAll('.fs-slide'));
+      const prevBtn = carousel.querySelector('.fs-prev');
+      const nextBtn = carousel.querySelector('.fs-next');
+      const indicators = Array.from(carousel.querySelectorAll('.fs-indicators button'));
+      let current = 0;
+      let timer = null;
+      const intervalMs = 4000;
+
+      function showSlide(n){
+        n = (n + slides.length) % slides.length;
+        slides.forEach((s,i) => s.classList.toggle('active', i === n));
+        indicators.forEach((b,i) => b.classList.toggle('active', i === n));
+        current = n;
+      }
+
+      function next(){ showSlide(current + 1); }
+      function prev(){ showSlide(current - 1); }
+
+   
+      function startTimer(){
+        stopTimer();
+        timer = setInterval(next, intervalMs);
+      }
+      function stopTimer(){
+        if(timer) { clearInterval(timer); timer = null; }
+      }
+
+     
+      nextBtn.addEventListener('click', () => { next(); startTimer(); });
+      prevBtn.addEventListener('click', () => { prev(); startTimer(); });
+
+      
+      indicators.forEach((btn, i) => {
+        btn.addEventListener('click', () => { showSlide(i); startTimer(); });
+      });
+
+      
+      carousel.addEventListener('mouseenter', stopTimer);
+      carousel.addEventListener('mouseleave', startTimer);
+
+   
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') { prev(); startTimer(); }
+        if (e.key === 'ArrowRight') { next(); startTimer(); }
+      });
+
+     
+      function adjustHeight(){
+        const header = document.querySelector('header');
+        const headerH = header ? header.getBoundingClientRect().height : 0;
+        const newH = Math.max(window.innerHeight - headerH, 360); 
+        carousel.style.height = newH + 'px';
+        carousel.querySelectorAll('.fs-content img').forEach(img => {
+          img.style.maxHeight = (newH * 0.86) + 'px';
+        });
+      }
+      window.addEventListener('resize', adjustHeight);
+      window.addEventListener('load', () => {
+        adjustHeight();
+        startTimer();
+      });
+
+      
+      adjustHeight();
+      showSlide(0);
+    })();
+  </script>
+
+</body>
+</html>
